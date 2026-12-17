@@ -1,6 +1,6 @@
 Description
 ===========
-Supports version 1.0.1 of [OSP-IS](https://opensimulationplatform.com/specification)
+Supports versions 1.0.0 and 1.0.1 of [OSP-IS](https://opensimulationplatform.com/specification)
 
 This is a java project consisting of a java library, and a command line interface tool to validate FMUs and simulation
 configurations against OSP-IS.
@@ -9,8 +9,11 @@ OSP-IS has been updated in version 1.0.1 to support variable axis properties.
 
 IMPORTRANT
 ----------
-This `osp-validator` version only works with `OspSystemStructure.xml` files based on 
-[this](https://opensimulationplatform.com/xsd/OspModelDescription-1.0.1.xsd) xsd
+`OspModelDescription.xml` files must use the namespace of a released OspModelDescription xsd:
+* `https://open-simulation-platform.com/OspModelDescription/1.0.1` ([xsd](https://opensimulationplatform.com/xsd/OspModelDescription-1.0.1.xsd))
+* `https://open-simulation-platform.com/OspModelDescription/1.0.0`
+
+Each file is validated against the xsd of its own version.
 
 Prerequisites
 =============

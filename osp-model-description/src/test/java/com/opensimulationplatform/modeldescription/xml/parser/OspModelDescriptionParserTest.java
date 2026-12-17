@@ -11,9 +11,15 @@ import static org.junit.Assert.assertEquals;
 public class OspModelDescriptionParserTest {
   @Test
   public void valid() {
-    OspModelDescriptionParser parser = new OspModelDescriptionParser();
-    OspModelDescriptionType content = parser.parse(TestResources.VALID_OSP_MODEL_DESCRIPTION);
+    assertValidContent(new OspModelDescriptionParser().parse(TestResources.VALID_OSP_MODEL_DESCRIPTION));
+  }
 
+  @Test
+  public void validVersion100() {
+    assertValidContent(new OspModelDescriptionParser().parse(TestResources.VALID_OSP_MODEL_DESCRIPTION_1_0_0));
+  }
+
+  private static void assertValidContent(OspModelDescriptionType content) {
     UnitDefinitionsType unitDefinitions = content.getUnitDefinitions();
     List<UnitType> unitTypes = unitDefinitions.getUnit();
     assertEquals(3, unitTypes.size());
